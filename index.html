@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Amigo Secreto · Para Claudia</title>
+  <meta name="description" content="Tienes una tarjeta esperándote. Ábrela.">
+  <meta property="og:title" content="Amigo Secreto · Para Claudia">
+  <meta property="og:description" content="Tienes una tarjeta esperándote. Ábrela.">
+  <meta name="theme-color" content="#fbf6ea">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="card.jpg">
+  <style>
+    :root {
+      --navy-950: #0c1431;
+      --navy-900: #111b40;
+      --navy-800: #17244f;
+      --navy-700: #1e2f63;
+      --navy-600: #273b78;
+      --yellow: #f8c935;
+      --yellow-light: #ffe27a;
+      --lime: #c3ef45;
+      --teal: #2fd0a0;
+      --paper: #fbf6ea;
+
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+      --env-w: min(84vw, 380px);
+      --env-h: calc(var(--env-w) * 2 / 3);
+      --card: min(92vw, calc(100vh - 150px), 680px);
+      --card: min(92vw, calc(100svh - 150px), 680px);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+
+    body {
+      font-family: "Nunito", system-ui, sans-serif;
+      color: var(--navy-800);
+      background:
+        radial-gradient(60vmax 60vmax at 12% 8%, rgb(195 239 69 / 0.28), transparent 60%),
+        radial-gradient(55vmax 55vmax at 92% 92%, rgb(248 201 53 / 0.32), transparent 60%),
+        radial-gradient(40vmax 40vmax at 88% 10%, rgb(47 208 160 / 0.16), transparent 60%),
+        var(--paper);
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgb(23 36 79 / 0.07) 1px, transparent 1.2px);
+      background-size: 22px 22px;
+    }
+
+    /* ---------- Background layers ---------- */
+    .spotlight {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(ellipse 65% 55% at 50% 46%, var(--navy-600) 0%, var(--navy-800) 55%, var(--navy-950) 100%);
+      opacity: 0;
+      transition: opacity 700ms var(--ease-out);
+    }
+
+    .spotlight.is-on { opacity: 1; }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* ---------- Stage ---------- */
+    .stage {
+      position: relative;
+      z-index: 3;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: clamp(28px, 6vh, 56px);
+      padding: 24px;
+      transition: opacity 250ms ease;
+    }
+
+    .heading {
+      text-align: center;
+      transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out);
+    }
+
+    .eyebrow {
+      margin: 0 0 4px;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--navy-600);
+      opacity: 0.75;
+      animation: rise-in 600ms var(--ease-out) 100ms backwards;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Caveat", cursive;
+      font-weight: 700;
+      font-size: clamp(56px, 14vw, 88px);
+      line-height: 0.9;
+      color: var(--navy-800);
+      /* Written left to right, like handwriting */
+      animation: write-in 1000ms var(--ease-in-out) 250ms backwards;
+    }
+
+    .swoosh {
+      display: block;
+      width: 62%;
+      margin: 2px auto 0;
+      height: auto;
+      overflow: visible;
+    }
+
+    .swoosh path {
+      fill: none;
+      stroke: var(--yellow);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 1 2;
+      stroke-dashoffset: 0;
+      animation: draw 650ms var(--ease-out) 1050ms backwards;
+    }
+
+    .hint {
+      margin: 0;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--navy-600);
+      transition: opacity 200ms var(--ease-out);
+    }
+
+    .hint span {
+      display: inline-block;
+      animation:
+        rise-in 500ms var(--ease-out) 1200ms backwards,
+        breathe 2.4s ease-in-out 1800ms infinite;
+    }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(10px); }
+    }
+
+    @keyframes write-in {
+      from { clip-path: inset(-30% 100% -40% -6%); }
+      to { clip-path: inset(-30% -6% -40% -6%); }
+    }
+
+    @keyframes draw {
+      from { stroke-dashoffset: 1.05; }
+    }
+
+    @keyframes breathe {
+      50% { opacity: 0.5; }
+    }
+
+    /* ---------- Envelope wrappers: entrance → idle bob → pointer tilt ---------- */
+    .enter { animation: envelope-in 900ms var(--ease-out) 350ms backwards; }
+
+    @keyframes envelope-in {
+      from { opacity: 0; transform: translateY(40px) scale(0.94); }
+    }
+
+    .float { animation: bob 3.2s ease-in-out 1300ms infinite; }
+
+    @keyframes bob {
+      50% { transform: translateY(-8px); }
+    }
+
+    .tilt { will-change: transform; }
+
+    .envelope {
+      appearance: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      color: inherit;
+      position: relative;
+      display: block;
+      width: var(--env-w);
+      height: var(--env-h);
+      cursor: pointer;
+      perspective: 1400px;
+      transition: transform 160ms var(--ease-out);
+    }
+
+    .envelope:focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 10px;
+      border-radius: 14px;
+    }
+
+    .stage:not(.is-open) .envelope:active { transform: scale(0.98); }
+
+    .env-back,
+    .env-glow,
+    .letter,
+    .env-pocket,
+    .env-flap,
+    .env-sheen,
+    .seal,
+    .env-label {
+      position: absolute;
+      display: block;
+    }
+
+    .env-back {
+      inset: 0;
+      z-index: 0;
+      border-radius: 12px;
+      background: linear-gradient(180deg, var(--navy-900), var(--navy-800));
+      box-shadow:
+        0 30px 60px -22px rgb(17 27 64 / 0.45),
+        0 12px 24px -12px rgb(17 27 64 / 0.35);
+    }
+
+    /* Warm halo that spills out around the envelope as it opens */
+    .env-glow {
+      left: -22%;
+      right: -22%;
+      top: -75%;
+      height: 150%;
+      z-index: 1;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(closest-side, rgb(255 244 205 / 0.85), rgb(248 201 53 / 0.4) 45%, rgb(248 201 53 / 0) 100%);
+      opacity: 0;
+      transform: translateY(15%) scale(0.7);
+      transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out);
+    }
+
+    .letter {
+      left: 5%;
+      right: 5%;
+      top: 5%;
+      height: 90%;
+      z-index: 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+      transition: transform 850ms var(--ease-out) 800ms;
+    }
+
+    .letter img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .env-pocket {
+      inset: 0;
+      z-index: 4;
+      border-radius: 12px;
+      overflow: hidden;
+      filter: drop-shadow(0 -2px 3px rgb(0 0 0 / 0.18));
+    }
+
+    .env-pocket::before,
+    .env-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    .env-pocket::before {
+      background: linear-gradient(160deg, var(--navy-700), var(--navy-800));
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .env-pocket::after {
+      background: linear-gradient(0deg, var(--navy-800), var(--navy-600));
+      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+    }
+
+    .env-flap {
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 56%;
+      z-index: 5;
+      transform-origin: 50% 0;
+      filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.22));
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .env-flap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 12px 12px 0 0;
+      background: linear-gradient(180deg, var(--navy-600), var(--navy-700));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    /* Periodic light sweep across the closed envelope */
+    .env-sheen {
+      inset: 0;
+      z-index: 5;
+      border-radius: 12px;
+      overflow: hidden;
+      pointer-events: none;
+      transition: opacity 150ms var(--ease-out);
+    }
+
+    .env-sheen::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 38%;
+      background: linear-gradient(90deg, rgb(255 255 255 / 0), rgb(255 255 255 / 0.16) 50%, rgb(255 255 255 / 0));
+      transform: translateX(-180%) skewX(-20deg);
+      animation: sheen 4.2s 1900ms infinite;
+    }
+
+    @keyframes sheen {
+      0% {
+        transform: translateX(-180%) skewX(-20deg);
+        animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+      }
+      32%, 100% { transform: translateX(330%) skewX(-20deg); }
+    }
+
+    .seal {
+      left: 50%;
+      top: 56%;
+      width: 54px;
+      height: 54px;
+      margin: -27px 0 0 -27px;
+      z-index: 6;
+      transition: transform 140ms var(--ease-out);
+    }
+
+    /* Ping ring inviting the tap */
+    .seal::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid var(--yellow);
+      opacity: 0;
+      animation: ping 2.2s var(--ease-out) 1600ms infinite;
+    }
+
+    @keyframes ping {
+      0% { transform: scale(1); opacity: 0.6; }
+      75%, 100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    .seal-half {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, var(--yellow-light), var(--yellow) 55%, #e0a80f);
+      box-shadow:
+        0 4px 10px rgb(0 0 0 / 0.25),
+        inset 0 -3px 6px rgb(0 0 0 / 0.12);
+      transition: transform 380ms var(--ease-out), opacity 300ms var(--ease-out);
+    }
+
+    .seal-half--l { clip-path: inset(-12px 50% -12px -12px); }
+    .seal-half--r { clip-path: inset(-12px -12px -12px 50%); }
+
+    .seal svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--navy-800);
+    }
+
+    .env-label {
+      left: 0;
+      right: 0;
+      bottom: 8%;
+      z-index: 6;
+      text-align: center;
+      font-family: "Caveat", cursive;
+      font-weight: 700;
+      font-size: calc(var(--env-w) * 0.1);
+      line-height: 1;
+      color: var(--yellow);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .stage:not(.is-open) .envelope:hover .env-flap { transform: rotateX(14deg); }
+    }
+
+    /* ---------- Open sequence ---------- */
+    .is-open .float { animation-play-state: paused; }
+    .is-open .envelope { cursor: default; }
+
+    .is-open .heading {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+
+    .is-open .hint { opacity: 0; }
+    .is-open .env-sheen { opacity: 0; }
+
+    /* The seal pops, then breaks in two */
+    .is-open .seal { transform: scale(1.12); }
+
+    .is-open .seal::before {
+      animation: none;
+      opacity: 0;
+    }
+
+    .is-open .seal-half--l,
+    .is-open .seal-half--r {
+      opacity: 0;
+      transition:
+        transform 380ms var(--ease-out) 120ms,
+        opacity 300ms var(--ease-out) 180ms;
+    }
+
+    .is-open .seal-half--l { transform: translate(-34px, 18px) rotate(-38deg) scale(0.85); }
+    .is-open .seal-half--r { transform: translate(34px, 18px) rotate(38deg) scale(0.85); }
+
+    .is-open .env-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+      transition:
+        transform 650ms var(--ease-in-out) 250ms,
+        z-index 0s linear 575ms;
+    }
+
+    .is-open .env-glow {
+      opacity: 1;
+      transform: translateY(-6%) scale(1.1);
+      transition:
+        opacity 700ms var(--ease-out) 350ms,
+        transform 1100ms var(--ease-out) 350ms;
+    }
+
+    .is-open .letter { transform: translateY(-58%); }
+
+    /* The envelope drops away and leaves the letter in place */
+    .env-back,
+    .env-pocket,
+    .env-label {
+      transition: transform 550ms var(--ease-out), opacity 450ms var(--ease-out);
+    }
+
+    .is-pulled .env-back,
+    .is-pulled .env-pocket,
+    .is-pulled .env-label {
+      transform: translateY(calc(var(--env-h) * 0.45));
+      opacity: 0;
+    }
+
+    .is-pulled .env-flap {
+      transform: translateY(calc(var(--env-h) * 0.45)) rotateX(180deg);
+      opacity: 0;
+      transition: transform 550ms var(--ease-out), opacity 450ms var(--ease-out);
+    }
+
+    .is-pulled .env-glow {
+      opacity: 0;
+      transition: opacity 400ms var(--ease-out);
+    }
+
+    .stage.is-hidden { opacity: 0; }
+
+    .no-anim,
+    .no-anim * { transition: none !important; }
+
+    /* ---------- Reveal ---------- */
+    .reveal {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 22px;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .reveal[hidden] { display: none; }
+
+    .reveal-stack {
+      position: relative;
+      width: var(--card);
+      aspect-ratio: 1;
+    }
+
+    /* Light rays bursting behind the card */
+    .rays {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 260%;
+      aspect-ratio: 1;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.6);
+      transition: opacity 900ms var(--ease-out), transform 1200ms var(--ease-out);
+    }
+
+    .reveal.is-lit .rays {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .rays-spin {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgb(255 236 170 / 0.2) 0deg,
+        rgb(255 236 170 / 0) 4deg 11deg,
+        rgb(255 236 170 / 0.2) 15deg
+      );
+      -webkit-mask-image: radial-gradient(closest-side, #000 20%, transparent 100%);
+      mask-image: radial-gradient(closest-side, #000 20%, transparent 100%);
+      animation: spin 60s linear infinite;
+    }
+
+    .rays::after {
+      content: "";
+      position: absolute;
+      inset: 22%;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgb(248 201 53 / 0.45), rgb(248 201 53 / 0));
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .reveal-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-origin: 0 0;
+      filter:
+        drop-shadow(0 30px 40px rgb(0 0 0 / 0.38))
+        drop-shadow(0 8px 14px rgb(0 0 0 / 0.24));
+    }
+
+    /* Tilt + clip live here so the FLIP transform on .reveal-card stays untouched */
+    .card-tilt {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      clip-path: inset(0 round 14px);
+      transform-origin: 50% 50%;
+    }
+
+    .card-tilt img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .card-shine {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(105deg, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0.5) 50%, rgb(255 255 255 / 0) 62%);
+      transform: translateX(-100%);
+    }
+
+    .card-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 55%);
+      mix-blend-mode: overlay;
+      opacity: 0;
+      transition: opacity 300ms ease;
+    }
+
+    .card-glare.is-active { opacity: 0.35; }
+
+    .reveal-actions {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .stagger {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 350ms var(--ease-out), transform 350ms var(--ease-out);
+    }
+
+    .stagger + .stagger { transition-delay: 60ms; }
+
+    .reveal.is-settled .stagger {
+      opacity: 1;
+      transform: none;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-block;
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font: 800 15px/1 "Nunito", system-ui, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 140ms var(--ease-out), background-color 180ms ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--navy-900);
+    }
+
+    .btn-ghost {
+      background: rgb(255 255 255 / 0.12);
+      color: #fff;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover { background: var(--yellow-light); }
+      .btn-ghost:hover { background: rgb(255 255 255 / 0.2); }
+    }
+
+    .fx {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* ---------- Reduced motion: fades only ---------- */
+    @keyframes fade-in {
+      from { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .eyebrow,
+      h1,
+      .enter { animation: fade-in 500ms ease backwards; }
+
+      .hint span { animation: fade-in 400ms ease 300ms backwards; }
+
+      .swoosh path,
+      .float,
+      .env-sheen::before,
+      .seal::before,
+      .rays-spin { animation: none; }
+
+      .rays {
+        transform: translate(-50%, -50%) scale(1);
+        transition: opacity 400ms ease;
+      }
+
+      .stagger {
+        transform: none;
+        transition: opacity 300ms ease;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+  <canvas class="ambient" id="ambient" aria-hidden="true"></canvas>
+
+  <main class="stage" id="stage">
+    <header class="heading">
+      <p class="eyebrow">Boosty Digital · Bogotá</p>
+      <h1>Amigo Secreto</h1>
+      <svg class="swoosh" viewBox="0 0 240 20" aria-hidden="true"><path pathLength="1" d="M6 14 C 70 3, 160 3, 234 11"/></svg>
+    </header>
+
+    <div class="enter">
+      <div class="float">
+        <div class="tilt" id="tilt">
+          <button class="envelope" id="envelope" type="button" aria-label="Abrir la tarjeta de Amigo Secreto para Claudia" aria-controls="reveal" aria-expanded="false">
+            <span class="env-back"></span>
+            <span class="env-glow"></span>
+            <span class="letter" id="letter"><img src="card.jpg" alt="" width="1254" height="1254" decoding="async"></span>
+            <span class="env-pocket"></span>
+            <span class="env-flap"></span>
+            <span class="env-sheen"></span>
+            <span class="seal" id="seal" aria-hidden="true">
+              <span class="seal-half seal-half--l"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.2-4.4-9.3-8.8C1.2 8.4 3.2 4.8 6.8 4.8c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3 3.6 0 5.6 3.6 4.1 6.9-2.1 4.4-9.3 8.8-9.3 8.8z"/></svg></span>
+              <span class="seal-half seal-half--r"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.2-4.4-9.3-8.8C1.2 8.4 3.2 4.8 6.8 4.8c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3 3.6 0 5.6 3.6 4.1 6.9-2.1 4.4-9.3 8.8-9.3 8.8z"/></svg></span>
+            </span>
+            <span class="env-label" aria-hidden="true">Para Claudia</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint"><span>Toca el sobre para abrirlo</span></p>
+  </main>
+
+  <section class="reveal" id="reveal" hidden aria-label="Tarjeta de Amigo Secreto">
+    <div class="reveal-stack">
+      <div class="rays" aria-hidden="true"><div class="rays-spin"></div></div>
+      <div class="reveal-card" id="card">
+        <div class="card-tilt" id="cardTilt">
+          <img src="card.jpg" width="1254" height="1254" alt="Tarjeta de Amigo Secreto de Boosty Digital. Hola Claudia: Aunque no nos conozcamos en persona, quiero aprovechar este Amigo Secreto para decirte que me alegra compartir equipo contigo. Me inspira tu compromiso, la disciplina con la que enfrentas cada proyecto y la pasión que pones en lo que haces, especialmente en el mundo audiovisual. Gracias por ser parte de Boosty Digital, por tu energía, tus ideas y por hacer que el trabajo remoto se sienta como un verdadero equipo, sin importar la distancia. Que nunca nos falten las buenas ideas, las ganas de crecer y un gran equipo con quien compartir el camino. ¡Feliz Amigo Secreto!">
+          <span class="card-shine" id="shine" aria-hidden="true"></span>
+          <span class="card-glare" id="glare" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-actions">
+      <span class="stagger"><a class="btn btn-primary" href="card.jpg" target="_blank" rel="noopener">Ver en grande</a></span>
+      <span class="stagger"><button class="btn btn-ghost" id="replay" type="button">Abrir de nuevo</button></span>
+    </div>
+  </section>
+
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+  <script>
+    (() => {
+      // Open timeline (ms). Keep in sync with the CSS transition delays/durations.
+      const T_SPARKS = 110;   // seal halves start flying apart (.seal-half delay 120ms)
+      const T_PULL = 1700;    // letter is out: 800ms delay + 850ms slide
+      const T_SPOT = 1900;    // background dims while the envelope drops
+      const T_REVEAL = 2200;  // envelope gone: T_PULL + 450ms fade
+      const T_RAIN = 600;     // second confetti wave, relative to the reveal
+      const FLIP_MS = 850;
+      const SHINE_MS = 900;
+      const EASE_IN_OUT = "cubic-bezier(0.77, 0, 0.175, 1)";
+      const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
+      const LETTER_RADIUS = 10;
+      const CARD_RADIUS = 14;
+      const ENVELOPE_TILT = 8;
+      const CARD_TILT = 6;
+      const AMBIENT_COUNT = 40;
+      const TAU = Math.PI * 2;
+
+      const byId = (id) => document.getElementById(id);
+      const stage = byId("stage");
+      const envelope = byId("envelope");
+      const tiltEl = byId("tilt");
+      const letter = byId("letter");
+      const seal = byId("seal");
+      const reveal = byId("reveal");
+      const card = byId("card");
+      const cardTiltEl = byId("cardTilt");
+      const shine = byId("shine");
+      const glare = byId("glare");
+      const replay = byId("replay");
+      const spotlight = byId("spotlight");
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+      const canTilt = () => finePointer.matches && !reducedMotion.matches;
+
+      const rand = (min, max) => min + Math.random() * (max - min);
+      const pick = (list) => list[(Math.random() * list.length) | 0];
+      const clamp = (v) => Math.max(-1, Math.min(1, v));
+
+      let timers = [];
+      let busy = false;
+      const later = (fn, ms) => timers.push(window.setTimeout(fn, ms));
+      const clearTimers = () => {
+        timers.forEach(clearTimeout);
+        timers = [];
+      };
+
+      function fitCanvas(canvas, ctx) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w, h };
+      }
+
+      /* ---------- Canvas shapes ---------- */
+      function sparklePath(ctx, x, y, r) {
+        ctx.beginPath();
+        ctx.moveTo(x, y - r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.quadraticCurveTo(x, y, x, y + r);
+        ctx.quadraticCurveTo(x, y, x - r, y);
+        ctx.quadraticCurveTo(x, y, x, y - r);
+      }
+
+      function starPath(ctx, r) {
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const radius = i % 2 === 0 ? r : r * 0.45;
+          const a = (i / 10) * TAU - Math.PI / 2;
+          ctx.lineTo(Math.cos(a) * radius, Math.sin(a) * radius);
+        }
+        ctx.closePath();
+      }
+
+      function heartPath(ctx, s) {
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.35);
+        ctx.bezierCurveTo(-s * 0.6, -s * 0.05, -s * 0.3, -s * 0.55, 0, -s * 0.2);
+        ctx.bezierCurveTo(s * 0.3, -s * 0.55, s * 0.6, -s * 0.05, 0, s * 0.35);
+        ctx.closePath();
+      }
+
+      /* ---------- Smoothed 3D tilt (rAF only while moving) ---------- */
+      function createTilt(el, maxDeg) {
+        let x = 0, y = 0, tx = 0, ty = 0, raf = 0, last = 0;
+
+        const render = () => {
+          el.style.transform = x === 0 && y === 0
+            ? ""
+            : `perspective(900px) rotateX(${x.toFixed(2)}deg) rotateY(${y.toFixed(2)}deg)`;
+        };
+
+        const step = (now) => {
+          const dt = last ? Math.min((now - last) / 16.67, 3) : 1;
+          last = now;
+          const k = 1 - Math.pow(0.86, dt);
+          x += (tx - x) * k;
+          y += (ty - y) * k;
+          if (Math.abs(tx - x) < 0.01 && Math.abs(ty - y) < 0.01) {
+            x = tx;
+            y = ty;
+            raf = 0;
+            render();
+            return;
+          }
+          render();
+          raf = requestAnimationFrame(step);
+        };
+
+        const aim = (nx, ny) => {
+          tx = -ny * maxDeg;
+          ty = nx * maxDeg;
+          if (!raf) {
+            last = 0;
+            raf = requestAnimationFrame(step);
+          }
+        };
+
+        return {
+          aim,
+          release: () => aim(0, 0),
+          snap: () => {
+            cancelAnimationFrame(raf);
+            raf = 0;
+            x = y = tx = ty = 0;
+            render();
+          }
+        };
+      }
+
+      /* ---------- Ambient sparkles behind the content ---------- */
+      function createAmbient(canvas) {
+        const ctx = canvas.getContext("2d");
+        const colors = ["248,201,53", "195,239,69", "47,208,160", "255,255,255"];
+        let size = { w: 0, h: 0 };
+        let stars = [];
+        let raf = 0;
+        let last = 0;
+
+        const makeStar = () => {
+          const sparkle = Math.random() < 0.45;
+          return {
+            x: rand(0, size.w),
+            y: rand(0, size.h),
+            vx: rand(-0.06, 0.06),
+            vy: -rand(0.05, 0.2),
+            r: sparkle ? rand(2.5, 6) : rand(0.8, 2.2),
+            sparkle,
+            color: pick(colors),
+            alpha: rand(0.25, 0.65),
+            speed: rand(0.0008, 0.0024),
+            phase: rand(0, TAU)
+          };
+        };
+
+        const draw = (now) => {
+          ctx.clearRect(0, 0, size.w, size.h);
+          for (const s of stars) {
+            const twinkle = reducedMotion.matches ? 0.75 : 0.5 + 0.5 * Math.sin(now * s.speed + s.phase);
+            ctx.fillStyle = `rgba(${s.color},${(s.alpha * twinkle).toFixed(3)})`;
+            if (s.sparkle) {
+              sparklePath(ctx, s.x, s.y, s.r);
+            } else {
+              ctx.beginPath();
+              ctx.arc(s.x, s.y, s.r, 0, TAU);
+            }
+            ctx.fill();
+          }
+        };
+
+        const frame = (now) => {
+          const dt = last ? Math.min((now - last) / 16.67, 3) : 1;
+          last = now;
+          for (const s of stars) {
+            s.x += s.vx * dt;
+            s.y += s.vy * dt;
+            if (s.y < -10) {
+              s.y = size.h + 10;
+              s.x = rand(0, size.w);
+            }
+            if (s.x < -10) s.x = size.w + 10;
+            if (s.x > size.w + 10) s.x = -10;
+          }
+          draw(now);
+          raf = requestAnimationFrame(frame);
+        };
+
+        const start = () => {
+          if (raf || reducedMotion.matches || document.hidden) return;
+          last = 0;
+          raf = requestAnimationFrame(frame);
+        };
+
+        const stop = () => {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        };
+
+        const resize = () => {
+          size = fitCanvas(canvas, ctx);
+          if (!stars.length) stars = Array.from({ length: AMBIENT_COUNT }, makeStar);
+          if (reducedMotion.matches) draw(0);
+        };
+
+        resize();
+        start();
+        window.addEventListener("resize", resize);
+        document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+        reducedMotion.addEventListener?.("change", () => {
+          stop();
+          resize();
+          start();
+        });
+      }
+
+      /* ---------- Foreground particles: seal sparks + confetti ---------- */
+      function createFx(canvas) {
+        const ctx = canvas.getContext("2d");
+        const parts = [];
+        let size = { w: window.innerWidth, h: window.innerHeight };
+        let raf = 0;
+        let last = 0;
+
+        const draw = (p, alpha) => {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.strokeStyle = p.color;
+          const flip = Math.cos(p.tilt);
+
+          switch (p.shape) {
+            case "rect":
+              ctx.scale(1, flip);
+              ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+              break;
+            case "circle":
+              ctx.beginPath();
+              ctx.arc(0, 0, p.w / 2, 0, TAU);
+              ctx.fill();
+              break;
+            case "star":
+              ctx.scale(flip, 1);
+              starPath(ctx, p.w / 2);
+              ctx.fill();
+              break;
+            case "heart":
+              ctx.scale(flip, 1);
+              heartPath(ctx, p.w);
+              ctx.fill();
+              break;
+            case "ribbon": {
+              const len = p.h * 1.6;
+              ctx.lineWidth = 2.2;
+              ctx.lineCap = "round";
+              ctx.beginPath();
+              for (let k = 0; k <= 8; k++) {
+                const px = -len / 2 + (len * k) / 8;
+                const py = Math.sin(k * 0.9 + p.tilt * 2) * 3;
+                if (k === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+              }
+              ctx.stroke();
+              break;
+            }
+            default:
+              sparklePath(ctx, 0, 0, p.w);
+              ctx.fill();
+          }
+          ctx.restore();
+        };
+
+        const frame = (now) => {
+          const dtMs = Math.min(now - last, 50);
+          last = now;
+          const dt = dtMs / 16.67;
+          ctx.clearRect(0, 0, size.w, size.h);
+
+          for (let i = parts.length - 1; i >= 0; i--) {
+            const p = parts[i];
+            p.age += dtMs;
+            const drag = Math.pow(p.drag, dt);
+            p.vx *= drag;
+            p.vy = Math.min(p.vy * drag + p.gravity * dt, p.maxFall);
+            p.tilt += p.vt * dt;
+            p.x += (p.vx + Math.sin(p.tilt) * p.sway) * dt;
+            p.y += p.vy * dt;
+            p.rot += p.vr * dt;
+
+            if (p.age >= p.life || p.y > size.h + 40 || p.x < -80 || p.x > size.w + 80) {
+              parts.splice(i, 1);
+              continue;
+            }
+            const remaining = p.life - p.age;
+            draw(p, remaining < p.fadeMs ? remaining / p.fadeMs : 1);
+          }
+
+          if (parts.length) {
+            raf = requestAnimationFrame(frame);
+          } else {
+            raf = 0;
+            ctx.clearRect(0, 0, size.w, size.h);
+          }
+        };
+
+        return {
+          size() {
+            if (!raf) size = fitCanvas(canvas, ctx);
+            return size;
+          },
+          add(list) {
+            parts.push(...list);
+            if (!raf) {
+              last = performance.now();
+              raf = requestAnimationFrame(frame);
+            }
+          },
+          clear() {
+            cancelAnimationFrame(raf);
+            raf = 0;
+            parts.length = 0;
+            ctx.clearRect(0, 0, size.w, size.h);
+          }
+        };
+      }
+
+      const fx = createFx(byId("fx"));
+      createAmbient(byId("ambient"));
+      const envelopeTilt = createTilt(tiltEl, ENVELOPE_TILT);
+      const cardTilt = createTilt(cardTiltEl, CARD_TILT);
+
+      const CONFETTI_COLORS = ["#f8c935", "#ffe27a", "#c3ef45", "#2fd0a0", "#ffffff", "#ff8fab", "#8fb7ff"];
+      const CONFETTI_SHAPES = ["rect", "rect", "rect", "circle", "star", "heart", "ribbon", "ribbon"];
+
+      function piece(x, y, vx, vy, overrides) {
+        const shape = pick(CONFETTI_SHAPES);
+        const big = shape === "star" || shape === "heart";
+        return Object.assign({
+          x, y, vx, vy,
+          gravity: 0.32,
+          drag: 0.985,
+          maxFall: 3.6,
+          sway: 0.6,
+          w: big ? rand(9, 14) : rand(6, 12),
+          h: rand(8, 16),
+          rot: rand(0, TAU),
+          vr: rand(-0.15, 0.15),
+          tilt: rand(0, TAU),
+          vt: rand(0.05, 0.15),
+          shape,
+          color: pick(CONFETTI_COLORS),
+          life: Infinity,
+          age: 0,
+          fadeMs: 0
+        }, overrides);
+      }
+
+      function fan(x, y, angle, spread, speed, count) {
+        return Array.from({ length: count }, () => {
+          const a = angle + rand(-0.5, 0.5) * spread;
+          const v = speed * rand(0.55, 1.15);
+          return piece(x, y, Math.cos(a) * v, Math.sin(a) * v);
+        });
+      }
+
+      function confettiBurst(cx, cy) {
+        const { w, h } = fx.size();
+        const cannon = Math.sqrt(h) * 0.8;
+        fx.add([
+          ...fan(0, h * 0.95, -Math.PI / 3, 0.8, cannon, 60),
+          ...fan(w, h * 0.95, (-2 * Math.PI) / 3, 0.8, cannon, 60),
+          ...fan(cx, cy, -Math.PI / 2, TAU, 11, 50)
+        ]);
+      }
+
+      function confettiRain() {
+        const { w, h } = fx.size();
+        fx.add(Array.from({ length: 90 }, () =>
+          piece(rand(0, w), rand(-h * 0.5, -10), rand(-0.5, 0.5), rand(1, 2.5), {
+            gravity: 0.04,
+            drag: 0.99,
+            maxFall: rand(2.2, 3.4),
+            sway: 0.9
+          })
+        ));
+      }
+
+      function sealSparks() {
+        fx.size();
+        const r = seal.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        fx.add(Array.from({ length: 14 }, (_, i) => {
+          const a = (i / 14) * TAU + rand(-0.2, 0.2);
+          const v = rand(2.5, 5.5);
+          return piece(cx, cy, Math.cos(a) * v, Math.sin(a) * v, {
+            shape: Math.random() < 0.6 ? "spark" : "circle",
+            color: pick(["#f8c935", "#ffe27a", "#ffffff"]),
+            w: rand(4, 8),
+            gravity: 0.12,
+            drag: 0.92,
+            sway: 0,
+            vt: 0,
+            vr: 0,
+            life: rand(500, 750),
+            fadeMs: 320
+          });
+        }));
+      }
+
+      /* ---------- Open → reveal ---------- */
+      function open() {
+        if (busy || stage.classList.contains("is-open") || stage.classList.contains("is-hidden")) return;
+        busy = true;
+        envelope.setAttribute("aria-expanded", "true");
+
+        if (reducedMotion.matches) {
+          envelopeTilt.snap();
+          stage.classList.add("is-hidden");
+          spotlight.classList.add("is-on");
+          later(showRevealGently, 250);
+          return;
+        }
+
+        navigator.vibrate?.(15);
+        envelopeTilt.release();
+        stage.classList.add("is-open");
+        later(sealSparks, T_SPARKS);
+        later(() => {
+          envelopeTilt.snap();
+          stage.classList.add("is-pulled");
+        }, T_PULL);
+        later(() => spotlight.classList.add("is-on"), T_SPOT);
+        later(showRevealWithFlip, T_REVEAL);
+      }
+
+      function settle() {
+        reveal.classList.add("is-settled");
+        replay.focus({ preventScroll: true });
+        busy = false;
+      }
+
+      function showRevealGently() {
+        reveal.hidden = false;
+        void reveal.offsetWidth;
+        reveal.classList.add("is-lit");
+        reveal.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease" })
+          .finished.then(settle, () => {});
+      }
+
+      function showRevealWithFlip() {
+        envelopeTilt.snap();
+        const from = letter.getBoundingClientRect();
+        reveal.hidden = false;
+        const to = card.getBoundingClientRect();
+
+        const scale = from.width / to.width;
+        const dx = from.left - to.left;
+        const dy = from.top - to.top;
+        const cropBottom = to.height - from.height / scale;
+        const timing = { duration: FLIP_MS, easing: EASE_IN_OUT, fill: "both" };
+
+        letter.style.visibility = "hidden";
+        reveal.classList.add("is-lit");
+
+        card.animate(
+          [
+            { transform: `translate(${dx}px, ${dy}px) scale(${scale})` },
+            { transform: "none" }
+          ],
+          timing
+        );
+
+        const clip = cardTiltEl.animate(
+          [
+            { clipPath: `inset(0 0 ${cropBottom}px 0 round ${LETTER_RADIUS / scale}px)` },
+            { clipPath: `inset(0 0 0 0 round ${CARD_RADIUS}px)` }
+          ],
+          timing
+        );
+
+        confettiBurst(to.left + to.width / 2, to.top + to.height / 2);
+        later(confettiRain, T_RAIN);
+
+        clip.finished.then(() => {
+          settle();
+          shine.animate(
+            [{ transform: "translateX(-100%)" }, { transform: "translateX(100%)" }],
+            { duration: SHINE_MS, easing: EASE_IN_OUT, delay: 80 }
+          );
+        }, () => {});
+      }
+
+      function reset() {
+        if (busy) return;
+        busy = true;
+        reveal.classList.remove("is-settled");
+        cardTilt.snap();
+        glare.classList.remove("is-active");
+        spotlight.classList.remove("is-on");
+
+        reveal.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, easing: EASE_OUT })
+          .finished.then(() => {
+            reveal.hidden = true;
+            reveal.classList.remove("is-lit");
+            [card, cardTiltEl, shine].forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+            clearTimers();
+            fx.clear();
+            envelopeTilt.snap();
+
+            stage.classList.add("no-anim");
+            stage.classList.remove("is-open", "is-pulled", "is-hidden");
+            letter.style.visibility = "";
+            void stage.offsetWidth;
+            stage.classList.remove("no-anim");
+            envelope.setAttribute("aria-expanded", "false");
+
+            const fadeIn = reducedMotion.matches
+              ? [{ opacity: 0 }, { opacity: 1 }]
+              : [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }];
+
+            return stage.animate(fadeIn, { duration: 300, easing: EASE_OUT }).finished;
+          })
+          .then(() => {
+            envelope.focus({ preventScroll: true });
+          }, () => {})
+          .finally(() => {
+            busy = false;
+          });
+      }
+
+      /* ---------- Pointer tilt (fine pointers only) ---------- */
+      window.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch" || !canTilt()) return;
+        if (stage.classList.contains("is-open") || stage.classList.contains("is-hidden")) return;
+        envelopeTilt.aim(
+          clamp((e.clientX / window.innerWidth) * 2 - 1),
+          clamp((e.clientY / window.innerHeight) * 2 - 1)
+        );
+      });
+
+      document.documentElement.addEventListener("mouseleave", () => {
+        if (!stage.classList.contains("is-open")) envelopeTilt.release();
+      });
+
+      card.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch" || !canTilt() || !reveal.classList.contains("is-settled")) return;
+        const r = card.getBoundingClientRect();
+        const nx = clamp(((e.clientX - r.left) / r.width) * 2 - 1);
+        const ny = clamp(((e.clientY - r.top) / r.height) * 2 - 1);
+        cardTilt.aim(nx, ny);
+        glare.style.setProperty("--gx", `${((nx + 1) * 50).toFixed(1)}%`);
+        glare.style.setProperty("--gy", `${((ny + 1) * 50).toFixed(1)}%`);
+        glare.classList.add("is-active");
+      });
+
+      card.addEventListener("pointerleave", () => {
+        cardTilt.release();
+        glare.classList.remove("is-active");
+      });
+
+      envelope.addEventListener("click", open);
+      replay.addEventListener("click", reset);
+    })();
+  </script>
+</body>
+</html>
